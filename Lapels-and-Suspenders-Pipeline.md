@@ -2,6 +2,8 @@
 
 ## Overview
 
+![Pipeline Overview](http://www.csbio.unc.edu/holtjma/img/F2.medium.gif)
+
 The [Lapels](https://pypi.python.org/pypi/lapels) and Suspenders pipeline is a multi-alignment process created for alignments of heterozygous organisms.  For explanatory purposes, we will assume an F1 organism.  We first align the reads to two separate custom genomes corresponding to the maternal and paternal genomes.  Then, Lapels uses a special MOD file to transfer the coordinates of each mapping back to a standard reference genome.  Finally, Suspenders compares all of the mappings on a per read basis and selects the best mapping for each read.  During this process, each read is tagged with information indicating both why it was chosen and which alignment that mapping originated from.
 
 ## Acquiring Pseudogenomes and MOD Files
