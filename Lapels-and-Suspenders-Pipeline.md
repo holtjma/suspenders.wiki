@@ -26,6 +26,8 @@ After aligning to the two pseudogenomes, each alignment is in a different coordi
 pylapels -n -o lapels/CASTEiJ_align.bam ref/CASTEiJ_b38_f.mod matAlignmentDir/accepted_hits.bam  
 pylapels -n -o lapels/PWKPhJ_align.bam ref/PWKPhJ_b38_f.mod patAlignmentDir/accepted_hits.bam  
 
+Note: we included the '-n' parameter here to automatically sort the reads by read name for the next step.  If this option is not used, then another program (such as "samtools sort")must sort the alignments by read name prior to running Suspenders.
+
 ## Merging the Alignments (Suspenders)
 
 Under construction.
