@@ -14,17 +14,17 @@ Once the two pseudogenomes have been created (both the MOD and FASTA files), the
 
 We will assume the MOD file and FASTA files are simply downloaded for CAST/EiJ and PWK/PhJ from the CC Status website and that this is paired-end RNA-seq data.  These four commands will build the index for the two pseudogenomes and then align the data using standard Tophat2 parameters:
 
-bowtie2-build ref/CASTEiJ_b38_f.fa ref/CASTEiJ_b38_f  
-bowtie2-build ref/PWKPhJ_b38_f.fa ref/PWKPhJ_b38_f  
-tophat2 -o matAlignmentDir ref/CASTEiJ_b38_f fastq/reads1.fq fastq/reads2.fq  
-tophat2 -o patAlignmentDir ref/PWKPhJ_b38_f fastq/reads1.fq fastq/reads2.fq  
+    bowtie2-build ref/CASTEiJ_b38_f.fa ref/CASTEiJ_b38_f  
+    bowtie2-build ref/PWKPhJ_b38_f.fa ref/PWKPhJ_b38_f  
+    tophat2 -o matAlignmentDir ref/CASTEiJ_b38_f fastq/reads1.fq fastq/reads2.fq  
+    tophat2 -o patAlignmentDir ref/PWKPhJ_b38_f fastq/reads1.fq fastq/reads2.fq  
 
 ## Conversion to Reference Coordinates (Lapels)
 
 After aligning to the two pseudogenomes, each alignment is in a different coordinates system due to insertions and deletions specific to each pseudogenome, so the next step is to convert both alignments back to the standard reference coordinate system for comparison.  For this step, we use a software called Lapels.  With each of the pseudogenomes we used earlier, there is an associated MOD file that can also be downloaded from the CC Status website.  Given these two files, the following commands will convert the alignments back to the standard reference coordinates (build 38 in this example):
 
-pylapels -n -o lapels/CASTEiJ_align.bam ref/CASTEiJ_b38_f.mod matAlignmentDir/accepted_hits.bam  
-pylapels -n -o lapels/PWKPhJ_align.bam ref/PWKPhJ_b38_f.mod patAlignmentDir/accepted_hits.bam  
+    pylapels -n -o lapels/CASTEiJ_align.bam ref/CASTEiJ_b38_f.mod matAlignmentDir/accepted_hits.bam  
+    pylapels -n -o lapels/PWKPhJ_align.bam ref/PWKPhJ_b38_f.mod patAlignmentDir/accepted_hits.bam  
 
 Note: we included the '-n' parameter here to automatically sort the reads by read name for the next step.  If this option is not used, then another program (such as "samtools sort") must be used to sort the alignments by read name prior to running Suspenders.
 
@@ -32,11 +32,11 @@ Note: we included the '-n' parameter here to automatically sort the reads by rea
 
 The final processing step is to use Suspenders to compare and merge the separate alignments.  This command will combine the two alignments:
 
-pysuspenders suspenders/merged_align.bam lapels/CASTEiJ_align.bam lapels/PWKPhJ_align.bam
+    pysuspenders suspenders/merged_align.bam lapels/CASTEiJ_align.bam lapels/PWKPhJ_align.bam
 
 After suspenders is finished, the reads are still sorted by read name, so use samtools to sort them by reference coordinates for analysis:
 
-samtools sort suspenders/merged_align.bam suspenders/merged_sorted_align
+    samtools sort suspenders/merged_align.bam suspenders/merged_sorted_align
 
 ## Analyzing the Alignments
 
