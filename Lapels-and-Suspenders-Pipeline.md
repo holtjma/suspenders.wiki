@@ -26,8 +26,34 @@ After aligning to the two pseudogenomes, each alignment is in a different coordi
 pylapels -n -o lapels/CASTEiJ_align.bam ref/CASTEiJ_b38_f.mod matAlignmentDir/accepted_hits.bam  
 pylapels -n -o lapels/PWKPhJ_align.bam ref/PWKPhJ_b38_f.mod patAlignmentDir/accepted_hits.bam  
 
-Note: we included the '-n' parameter here to automatically sort the reads by read name for the next step.  If this option is not used, then another program (such as "samtools sort")must sort the alignments by read name prior to running Suspenders.
+Note: we included the '-n' parameter here to automatically sort the reads by read name for the next step.  If this option is not used, then another program (such as "samtools sort") must be used to sort the alignments by read name prior to running Suspenders.
 
 ## Merging the Alignments (Suspenders)
 
-Under construction.
+The final processing step is to use Suspenders to compare and merge the separate alignments.  This command will combine the two alignments:
+
+pysuspenders suspenders/merged_align.bam lapels/CASTEiJ_align.bam lapels/PWKPhJ_align.bam
+
+After suspenders is finished, the reads are still sorted by read name, so use samtools to sort them by reference coordinates for analysis:
+
+samtools sort suspenders/merged_align.bam suspenders/merged_sorted_align
+
+## Analyzing the Alignments
+
+After the above steps, there should be one file named "suspenders/merged_sorted_align.bam" that contains all the reads from the pipeline.  Inside this file, each read will be tagged with two labels: 'CT' and 'PO'.  Here is a brief explanation of their meaning:
+
+'CT' - Choice Type
+* U - Unique; there was only one mapping for this read
+* Q - Quality; this mapping was chosen because it had a higher mapping score than other mappings
+* R - Random; there were multiple mappings and all had equal mapping scores, this one was selected at random
+
+'PO' - Parent of Origin
+* 1 - This mapping was found ONLY in the CAST/EiJ alignment
+* 2 - This mapping was found ONLY in the PWK/PhJ alignment
+* 3 - This mapping was found in both the CAST/EiJ and PWK/PhJ alignments
+
+For details on how Suspenders annotates the reads, please refer to the research paper.
+
+## References
+
+Huang, S., Holt, J., Kao, C. Y., McMillan, L., & Wang, W. (2014). A novel multi-alignment pipeline for high-throughput sequencing data. _Database_, 2014, bau057.
