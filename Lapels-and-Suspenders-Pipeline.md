@@ -53,7 +53,3 @@ After the above steps, there should be one file named "suspenders/merged_sorted_
 * 3 - This mapping was found in both the CAST/EiJ and PWK/PhJ alignments
 
 For details on how Suspenders annotates the reads, please refer to the research paper.
-
-### References
-
-Huang, S., Holt, J., Kao, C. Y., McMillan, L., & Wang, W. (2014). A novel multi-alignment pipeline for high-throughput sequencing data. _Database_, 2014, bau057.
