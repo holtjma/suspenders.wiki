@@ -38,4 +38,21 @@ Usage - this filter is active by default or it can be explicitly activated:
 
 ### Union/Keep-all Filter
 
-This filter 
+This filter replaces the Random filter.  Instead of randomly choosing a mapping, this one will save all mappings in the final alignment.  Note that with this option, it is possible (and likely) to create multiply mapped reads in the final alignment.
+
+Usage - active for Unique->Union pipeline or can replace Random filter in other pipelines:
+
+    pysuspenders -u ...
+    pysuspenders --union ...
+    pysuspenders -k ...
+    pysuspenders --keep-all ...
+
+### Pileup Filter
+
+This filter is add to the default pipeline in between the Quality and Random filters.  First, all reads that were captured by the Unique or Quality filters are used in a temporary alignment file to create a pileup.  In a second pass, all reads that were not filtered are then analyzed based on the pileups surrounding their mappings.  The mapping with the highest pileup is then greedily selected.  If multiple are tied, then they are passed on to the Random filter.
+
+Usage - can be inserted in between the Quality and Random filters:
+
+    pysuspenders -t ...
+    pysuspenders --pileup ...
+
