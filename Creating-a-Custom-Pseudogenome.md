@@ -23,4 +23,4 @@ Given a MOD file, it's very easy to create the corresponding FASTA file using "i
 
 insilico -o CASTEiJ.fa CASTEiJ.mod build38.fa
 
-Now the MOD and FASTA files are both ready for the Lapels and Suspenders Pipeline.
+Now the MOD and FASTA files are both ready for the [Lapels and Suspenders Pipline](https://github.com/holtjma/suspenders/wiki/Lapels-and-Suspenders-Pipeline).
