@@ -1,5 +1,3 @@
-# Lapels and Suspenders Pipeline
-
 ## Overview
 
 ![Pipeline Overview](http://www.csbio.unc.edu/holtjma/img/F2.medium.gif)
