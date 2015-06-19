@@ -31,3 +31,5 @@ There are some conditions which may require more than two input files.  In these
 * '5', 101 - from both 1.bam and 3.bam
 * '6', 110 - from both 2.bam and 3.bam
 * '7', 111 - from 1.bam, 2.bam, and 3.bam
+
+This pattern can be extended out such that for _N_ files, there will be _(2^N-1)_ possible values.
