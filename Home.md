@@ -5,4 +5,7 @@ Welcome to the suspenders wiki!
 1. [Lapels and Suspenders Pipeline](https://github.com/holtjma/suspenders/wiki/Lapels-and-Suspenders-Pipeline) - an overview of the pipeline
 2. [The Filter Process](https://github.com/holtjma/suspenders/wiki/The-Filter-Process) - describes the filtering process for mapping selection in Suspenders
 3. [Mapping Annotation](https://github.com/holtjma/suspenders/wiki/Mapping-Annotation) - describes the annotation of mappings in Suspenders
-4. [Creating a Custom Pseudogenome](https://github.com/holtjma/suspenders/wiki/Creating-a-Custom-Pseudogenome) - some methods for creating pseudogenomes
+
+### Other topics
+
+1. [Creating a Custom Pseudogenome](https://github.com/holtjma/suspenders/wiki/Creating-a-Custom-Pseudogenome) - some methods for creating pseudogenomes
