@@ -2,7 +2,7 @@ Welcome to the suspenders wiki!
 
 ### Getting Started
 
-1. [Lapels and Suspenders Pipeline](https://github.com/holtjma/suspenders/wiki/Lapels-and-Suspenders-Pipeline) - an overview of the pipeline
+1. [Lapels and Suspenders Pipeline](https://github.com/holtjma/suspenders/wiki/Lapels-and-Suspenders-Pipeline) - an overview of the pipeline for F1 samples
 2. [The Filter Process](https://github.com/holtjma/suspenders/wiki/The-Filter-Process) - describes the filtering process for mapping selection in Suspenders
 3. [Mapping Annotation](https://github.com/holtjma/suspenders/wiki/Mapping-Annotation) - describes the annotation of mappings in Suspenders
 
