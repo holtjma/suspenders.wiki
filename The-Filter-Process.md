@@ -36,9 +36,9 @@ Usage - this filter is active by default or it can be explicitly activated:
 
 ## Other Filters
 
-### Union/Keep-all Filter
+### Union and Keep-all Filters
 
-This filter replaces the Random filter.  Instead of randomly choosing a mapping, this one will save all mappings in the final alignment.  Note that with this option, it is possible (and likely) to create multiply mapped reads in the final alignment.
+The Keep-all filter replaces the Random filter.  Instead of randomly choosing a mapping, this one will save all mappings in the final alignment.  Note that with this option, it is possible (and likely) to create multiply mapped reads in the final alignment.  If using the union filter ("-u"), then the entire filter set will be Unique->Keep-all.  In other words, the _Quality filter is disabled_.
 
 Usage - active for Unique->Union pipeline or can replace Random filter in other pipelines:
 
@@ -49,7 +49,7 @@ Usage - active for Unique->Union pipeline or can replace Random filter in other 
 
 ### Pileup Filter
 
-This filter is add to the default pipeline in between the Quality and Random filters.  First, all reads that were captured by the Unique or Quality filters are used in a temporary alignment file to create a pileup.  In a second pass, all reads that were not filtered are then analyzed based on the pileups surrounding their mappings.  The mapping with the highest pileup is then greedily selected.  If multiple are tied, then they are passed on to the Random filter.
+This filter is added to the default pipeline in after the Quality filter but before the Random filter.  First, all reads that were captured by the Unique or Quality filters are used in a temporary alignment file to create a pileup.  In a second pass, all reads that were not filtered are then analyzed based on the pileups surrounding their mappings.  The mapping with the highest pileup is then greedily selected.  If multiple are tied, then they are passed on to the Random filter.
 
 Usage - can be inserted in between the Quality and Random filters:
 
